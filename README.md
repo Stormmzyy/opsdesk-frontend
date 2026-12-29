@@ -171,7 +171,7 @@ CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) lints, tests and build
 npm test
 ```
 
-**97 tests in 14 files**, using [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/) in a pretend browser (jsdom). Tests find elements by role and accessible name, the way a screen reader does (`getByRole('button', { name: /create ticket/i })`). They always talk to the **mock API handlers**, running in Node, never to the real backend: `vite.config.ts` pins the API URL for tests (see [Environment variables](#environment-variables)). Every test was checked by breaking the feature on purpose and confirming the test fails.
+**101 tests in 15 files**, using [Vitest](https://vitest.dev/) and [Testing Library](https://testing-library.com/) in a pretend browser (jsdom). Tests find elements by role and accessible name, the way a screen reader does (`getByRole('button', { name: /create ticket/i })`). They always talk to the **mock API handlers**, running in Node, never to the real backend: `vite.config.ts` pins the API URL for tests (see [Environment variables](#environment-variables)). Every test was checked by breaking the feature on purpose and confirming the test fails.
 
 > **On Windows, run the tests from a path whose drive letter is a capital `C:`.**
 > If the terminal's folder starts with a lowercase `c:\` (VS Code's built-in terminal can open
@@ -180,7 +180,7 @@ npm test
 > but Node treats them as two different paths, so Vitest gets loaded twice. The test-only
 > matchers attach to one copy, and the tests run on the other. Check with `pwd` (Git Bash) or
 > `Get-Location` (PowerShell). If it starts with `c:`, run `cd C:\path\to\opsdesk-frontend`
-> (PowerShell) and `npm test` again: all 97 pass. macOS and Linux aren't affected.
+> (PowerShell) and `npm test` again: all 101 pass. macOS and Linux aren't affected.
 
 | Test file | What it covers |
 | --- | --- |
@@ -198,11 +198,12 @@ npm test
 | `src/features/tickets/utils/ticketHelpers.test.ts` | The mock API's search rule (the app itself asks the server to search), and which ids count as valid. |
 | `src/features/tickets/utils/ticketQuery.test.ts` | The query string for `GET /tickets`: page, size and sort always sent; an unset filter **left out**, never sent empty; enum values uppercase and the sort direction lowercase; only the server's ten sort spellings. |
 | `src/pages/TicketsServerTerms.test.tsx` | The list asks the **server**: the exact parameters sent after choosing a priority and a sort; page 2 is tickets 11 and 12 (pages count from 1). A **400** naming a parameter with a control shows under that control; one with no control (`stauts`) is listed by name, never dropped. A ticket form's **400** puts each message under its field, lists the ones without a field, and shows no toast. |
+| `src/pages/UsersPage.test.tsx` | An ADMIN sees everyone. A **403** says the person doesn't have permission and offers no Retry. A request that never reached the server blames the connection, and a **500** says the server had a problem; both offer **Retry**. |
 
 **Not covered by automated tests:**
 - "Clear filters";
 - the toast timer and the space reserved for toasts;
-- "Reset to sample data", and the Teams, Projects and Users pages;
+- "Reset to sample data", and the Teams and Projects pages;
 - anything needing a real browser, such as the dialog's focus trap and Escape key.
 
 These were checked by hand; see [Accessibility](#accessibility).
